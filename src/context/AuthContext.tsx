@@ -33,11 +33,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let mounted = true;
+    let timeoutId: ReturnType<typeof setTimeout>;
 
     async function loadSession() {
       try {
         const timeout = new Promise<never>((_, reject) => {
-          setTimeout(() => {
+          timeoutId = setTimeout(() => {
             reject(new Error('Session loading timed out.'));
           }, 10000);
         });
@@ -62,6 +63,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setSession(null);
         }
       } finally {
+        clearTimeout(timeoutId);
+
         if (mounted) {
           setLoading(false);
         }
@@ -81,6 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     return () => {
       mounted = false;
+      clearTimeout(timeoutId);
       subscription.unsubscribe();
     };
   }, []);
