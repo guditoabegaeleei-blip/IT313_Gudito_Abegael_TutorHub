@@ -35,16 +35,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let mounted = true;
 
     async function loadSession() {
-      const { data, error } = await supabase.auth.getSession();
+      try {
+        const timeout = new Promise<never>((_, reject) => {
+          setTimeout(() => {
+            reject(new Error('Session loading timed out.'));
+          }, 10000);
+        });
 
-      if (!mounted) return;
+        const result = await Promise.race([
+          supabase.auth.getSession(),
+          timeout,
+        ]);
 
-      if (error) {
-        console.error('Session loading error:', error.message);
+        if (!mounted) return;
+
+        if (result.error) {
+          console.error('Session loading error:', result.error.message);
+          setSession(null);
+        } else {
+          setSession(result.data.session);
+        }
+      } catch (error) {
+        console.error('Session initialization failed:', error);
+
+        if (mounted) {
+          setSession(null);
+        }
+      } finally {
+        if (mounted) {
+          setLoading(false);
+        }
       }
-
-      setSession(data.session);
-      setLoading(false);
     }
 
     loadSession();
@@ -52,8 +73,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-      setLoading(false);
+      if (mounted) {
+        setSession(newSession);
+        setLoading(false);
+      }
     });
 
     return () => {
