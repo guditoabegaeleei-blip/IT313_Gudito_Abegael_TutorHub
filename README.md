@@ -1,5 +1,6 @@
-
 # TutorHub
+
+**GitHub Repository:** [IT313_Gudito_Abegael_TutorHub](https://github.com/guditoabegaeleei-blip/IT313_Gudito_Abegael_TutorHub)
 
 TutorHub is a mobile application I developed using React Native and Expo. I made this app to help students find tutoring sessions, book their preferred schedules, and manage their bookings. It also includes check-in, reminders, and profile management.
 
@@ -61,6 +62,71 @@ TutorHub is a mobile application I developed using React Native and Expo. I made
 - Row Level Security (RLS) protects booking records.
 - Students can only access their own bookings.
 - Booking data is separated using the authenticated user's ID in the React Query cache.
+
+## Project Structure
+
+The project is organized into different folders to separate screens, components, services, navigation, and application logic.
+
+```text
+TutorHub/
+├── assets/
+├── screenshots/
+│   ├── login.jpg
+│   ├── home.jpg
+│   ├── session-details.jpg
+│   ├── book-session.jpg
+│   ├── my-bookings.jpg
+│   └── profile.jpg
+├── src/
+│   ├── __tests__/
+│   ├── components/
+│   │   ├── ErrorBoundary.tsx
+│   │   └── SessionCard.tsx
+│   ├── context/
+│   │   └── AuthContext.tsx
+│   ├── data/
+│   │   └── session.ts
+│   ├── hooks/
+│   │   ├── useBookings.ts
+│   │   └── useSessions.ts
+│   ├── navigation/
+│   │   ├── AppTabs.tsx
+│   │   ├── RootNavigator.tsx
+│   │   └── types.ts
+│   ├── screens/
+│   │   ├── BookSessionScreen.tsx
+│   │   ├── HomeScreen.tsx
+│   │   ├── LoginScreen.tsx
+│   │   ├── MyBookingsScreen.tsx
+│   │   ├── ProfileScreen.tsx
+│   │   ├── RegisterScreen.tsx
+│   │   └── SessionDetailsScreen.tsx
+│   ├── services/
+│   │   ├── authApi.ts
+│   │   ├── bookingsApi.ts
+│   │   ├── reminderApi.ts
+│   │   ├── sessionsApi.ts
+│   │   └── supabase.ts
+│   ├── store/
+│   │   ├── useAuthStore.ts
+│   │   ├── useBookingsStore.ts
+│   │   └── useFilterStore.ts
+│   ├── types/
+│   │   └── tutoring.ts
+│   └── utils/
+│       ├── distance.ts
+│       ├── filterSessions.ts
+│       └── hasConflict.ts
+├── supabase/
+│   └── schema.sql
+├── .env.example
+├── App.tsx
+├── app.json
+├── eas.json
+├── jest.config.js
+├── package.json
+└── README.md
+```
 
 ## Navigation
 
@@ -299,17 +365,31 @@ npx tsc --noEmit
 
 ## Application Screenshots
 
-The following screenshots will show the main screens of TutorHub.
+The following screenshots show the main screens and features of TutorHub.
 
-Add actual screenshots inside the `screenshots` folder.
+### Login Screen
 
-| Screen | Image |
-|---|---|
-| Login | `screenshots/login.png` |
-| Sessions | `screenshots/sessions.png` |
-| Booking | `screenshots/booking.png` |
-| My Bookings | `screenshots/my-bookings.png` |
-| Profile | `screenshots/profile.png` |
+![Login Screen](screenshots/login.jpg)
+
+### Home / Sessions Screen
+
+![Home Screen](screenshots/home.jpg)
+
+### Session Details
+
+![Session Details](screenshots/session-details.jpg)
+
+### Book Session
+
+![Book Session](screenshots/book-session.jpg)
+
+### My Bookings
+
+![My Bookings](screenshots/my-bookings.jpg)
+
+### Profile
+
+![Profile](screenshots/profile.jpg)
 
 ## Demo Account
 
@@ -325,7 +405,7 @@ Do not add actual passwords or private credentials to this repository.
 The project is configured for an Android preview APK using EAS Build.
 
 - **EAS Project:** https://expo.dev/accounts/eva0987/projects/tutorhub
-- **Preview APK:** Add the completed build link here.
+- **Preview APK:** https://expo.dev/accounts/eva0987/projects/tutorhub/builds/f71032f3-885b-4b43-9635-cfdfd5c712fa
 
 The preview build is configured in `eas.json`.
 
