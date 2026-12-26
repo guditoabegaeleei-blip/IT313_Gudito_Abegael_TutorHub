@@ -14,12 +14,14 @@ import type { TutorSession } from '../types/tutoring';
 type SessionCardProps = {
   session: TutorSession;
   booked: boolean;
+  conflict?: boolean;
   onPress: () => void;
 };
 
 function SessionCard({
   session,
   booked,
+  conflict = false,
   onPress,
 }: SessionCardProps) {
   const accentColor = session.color || '#F2A93B';
@@ -59,6 +61,12 @@ function SessionCard({
           {booked && (
             <Text style={styles.badge}>
               Booked
+            </Text>
+          )}
+
+          {conflict && !booked && (
+            <Text style={styles.conflictBadge}>
+              Conflict
             </Text>
           )}
         </View>
@@ -166,6 +174,17 @@ const styles = StyleSheet.create({
 
   badge: {
     backgroundColor: '#641F35',
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: 'bold',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+
+  conflictBadge: {
+    backgroundColor: '#7A321F',
     color: '#FFFFFF',
     fontSize: 10,
     fontWeight: 'bold',
